@@ -1,4 +1,20 @@
 <form #courseForm="ngForm" (ngSubmit)="onSubmit()" class="d-flex align-items-center">
-    <input pInputText type="text" id="name" placeholder="name" name="name" [(ngModel)]="course.name"required class="flex-fill px-3 py-1 border-bottom"/>
-    <button pButton severity="secondary" type="submit" class="bg-primary text-white px-3 py-1"><span pButtonLabel>Submit</span></button>
+  <input
+    pInputText
+    type="text"
+    id="name"
+    placeholder="Course Name"
+    name="name"
+    [(ngModel)]="course.name"
+    required
+    class="flex-fill px-3 py-1 border-bottom bg-light fw-medium border-primary"
+  />
+  <button
+    pButton
+    severity="secondary"
+    type="submit"
+    class="bg-primary text-white px-3 py-1 rounded-2"
+  >
+    <span pButtonLabel>Submit</span>
+  </button>
 </form>
