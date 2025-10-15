@@ -1,0 +1,6 @@
+<div class="my-4">
+    <app-create-department></app-create-department>
+    @for(department of departments; track department.id) {
+    <app-department [id]="department.id"></app-department>
+    }
+</div>

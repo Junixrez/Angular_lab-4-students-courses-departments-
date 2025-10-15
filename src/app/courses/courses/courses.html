@@ -1,0 +1,6 @@
+<div class="my-4">
+    <app-create-course></app-create-course>
+    @for(course of courses; track course.id) {
+        <app-course [id]="course.id"></app-course>
+    }
+</div>
