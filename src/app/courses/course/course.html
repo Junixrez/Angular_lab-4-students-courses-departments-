@@ -1,8 +1,20 @@
-<div class="shadow-sm p-3 my-2">
-    <p-card>
-        <div class="d-flex justify-content-between align-items-center">
-            <p-header>{{course?.id}}</p-header>
-            <p class="text-dark fs-5">{{course?.name}}</p>
-        </div>
-    </p-card>
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    @if (!isEditMode) {
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 class="card-title">{{ course?.id }}</h5>
+      <p class="card-text text-dark fs-5">{{ course?.name }}</p>
+      <button type="button" class="btn btn-warning" (click)="isEditMode = true">Edit</button>
+    </div>
+    } @else {
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 class="card-title"><input class="form-control" [(ngModel)]="course!.id" disabled /></h5>
+      <p class="card-text"><input class="form-control" [(ngModel)]="course!.name" /></p>
+      <div>
+        <button type="button" class="btn btn-success me-2" (click)="save()">Save</button>
+        <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </div>
+    }
+  </div>
 </div>
