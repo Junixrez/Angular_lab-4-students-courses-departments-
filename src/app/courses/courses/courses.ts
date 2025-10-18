@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CourseService } from '../../_services/course';
-import { Course } from '../../_models/task';
+import { Course } from '../../_models/course';
 import { CourseComponent } from '../course/course';
 import { CreateCourse } from '../create-course/create-course';
 
@@ -9,11 +9,11 @@ import { CreateCourse } from '../create-course/create-course';
   imports: [CourseComponent, CreateCourse],
   templateUrl: './courses.html',
   styleUrl: './courses.css',
-  providers: [CourseService]
+  providers: [CourseService],
 })
-export class Courses implements OnInit{
-  courses: Course[] = []
-  constructor(private courseService: CourseService){}
+export class Courses implements OnInit {
+  courses: Course[] = [];
+  constructor(private courseService: CourseService) {}
 
   ngOnInit(): void {
     this.courses = this.courseService.getAll();
